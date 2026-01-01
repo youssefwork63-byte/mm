@@ -1,0 +1,507 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Money Maker | شركة حوالات وخدمات رقمية</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2300f5d4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='28' fill='%23001b2b' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+<link rel="stylesheet" href="main.js">
+  <!-- Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mm-body">
+
+  <!-- Floating neon blobs (background decorations) -->
+  <div class="mm-blob mm-blob-1"></div>
+  <div class="mm-blob mm-blob-2"></div>
+  <div class="mm-blob mm-blob-3"></div>
+
+  <!-- Top bar -->
+  <div class="mm-topbar py-2">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="mm-topbar-item">
+        <i class="bi bi-telephone"></i>
+        <span>واتساب: +963 948 387 337</span>
+      </div>
+      <div class="mm-topbar-item d-none d-md-flex">
+        <i class="bi bi-geo-alt"></i>
+        <span>سوريا - شركة Money Maker</span>
+      </div>
+      <div class="mm-topbar-actions d-flex gap-2">
+        <!-- <button id="mmThemeToggle" class="btn btn-sm btn-outline-neon">
+          <i class="bi bi-brightness-high"></i> وضع النيون
+        </button> -->
+        <a href="#contact" class="btn btn-sm btn-neon">
+          <i class="bi bi-chat-text"></i> تواصل الآن
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar (beautiful offcanvas for small screens) -->
+  <nav class="navbar navbar-expand-lg mm-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+        <img id="mmLogo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300f5d4'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='20' r='18' fill='url(%23g)'/%3E%3Ctext x='20' y='26' text-anchor='middle' font-size='18' fill='%23001b2b' font-family='Arial'%3EMM%3C/text%3E%3C/svg%3E" alt="Money Maker logo" />
+        <span>Money Maker</span>
+      </a>
+
+      <!-- Offcanvas toggler (mobile) -->
+      <button class="navbar-toggler mm-tog" type="button" data-bs-toggle="offcanvas" data-bs-target="#mmOffcanvas" aria-controls="mmOffcanvas" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Desktop collapse -->
+      <div class="collapse navbar-collapse d-none d-lg-flex" id="mmNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">الخدمات</a></li>
+          <li class="nav-item"><a class="nav-link" href="#subscriptions">الاشتراكات</a></li>
+          <li class="nav-item"><a class="nav-link" href="#games">شحن الألعاب</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">المميزات</a></li>
+          <li class="nav-item"><a class="nav-link" href="#numbers">أرقامنا</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">تواصل</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-neon" href="#cta">اطلب خدمتك</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Offcanvas menu (mobile) -->
+  <div class="offcanvas offcanvas-end mm-offcanvas" tabindex="-1" id="mmOffcanvas" aria-labelledby="mmOffcanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title d-flex align-items-center gap-2" id="mmOffcanvasLabel">
+        <i class="bi bi-cash-stack"></i> القائمة
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-start">
+        <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#home">الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#services">الخدمات</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#subscriptions">الاشتراكات</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#games">شحن الألعاب</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#features">المميزات</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#numbers">أرقامنا</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-dismiss="offcanvas" href="#contact">تواصل</a></li>
+        <li class="nav-item mt-3">
+          <a class="btn btn-neon w-100" data-bs-dismiss="offcanvas" href="#cta">اطلب خدمتك</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header id="home" class="mm-hero position-relative overflow-hidden">
+    <div class="container position-relative">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <div class="mm-hero-badge">شركة حوالات وخدمات رقمية</div>
+          <h1 class="mm-hero-title">
+            حلول مالية رقمية بنبض نيون ثلاثي الأبعاد
+          </h1>
+          <p class="mm-hero-sub">
+            حوالات مالية، شحن الألعاب والتطبيقات، اشتراكات الأنظمة (Canva، ChatGPT، Adobe)،
+            وخدمات المواقع من الإنشاء إلى النطاقات وأكثر.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#services" class="btn btn-neon btn-lg mm-shine">اكتشف الخدمات</a>
+            <a href="#contact" class="btn btn-outline-neon btn-lg">تواصل معنا</a>
+          </div>
+          <div class="mm-hero-trust d-flex flex-wrap gap-4 mt-4">
+            <div class="mm-trust-item">
+              <i class="bi bi-shield-check"></i>
+              <span>موثوقية عالية</span>
+            </div>
+            <div class="mm-trust-item">
+              <i class="bi bi-lightning-charge"></i>
+              <span>تنفيذ فائق السرعة</span>
+            </div>
+            <div class="mm-trust-item">
+              <i class="bi bi-people"></i>
+              <span>دعم احترافي</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="mm-hero-card mm-tilt">
+            <div class="mm-hero-glow"></div>
+            <div class="mm-card-content">
+              <h5>طلب خدمة فوري</h5>
+              <p>اختر الخدمة المناسبة وأتمم طلبك خلال دقائق.</p>
+              <ul class="mm-checklist">
+                <li><i class="bi bi-check2-circle"></i> حوالات داخلية وخارجية</li>
+                <li><i class="bi bi-check2-circle"></i> شحن ألعاب وتطبيقات</li>
+                <li><i class="bi bi-check2-circle"></i> اشتراكات Canva / ChatGPT / Adobe</li>
+                <li><i class="bi bi-check2-circle"></i> إنشاء مواقع ونطاقات</li>
+              </ul>
+              <a href="#cta" class="btn btn-neon w-100">ابدأ الآن</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="mm-hero-shape"></span>
+  </header>
+
+  <!-- Services -->
+  <section id="services" class="mm-section">
+    <div class="container">
+      <div class="mm-section-head">
+        <h2>الخدمات الأساسية</h2>
+        <p>حزمة متكاملة تلبي احتياجك المالي والرقمي بأسلوب نيوني راقٍ.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-service-card mm-tilt mm-shadow-wave">
+            <div class="mm-icon"><i class="bi bi-bank2"></i></div>
+            <h5>حوالات مالية</h5>
+            <p>تنفيذ سريع وشفافية كاملة للرسوم.</p>
+            <a href="#contact" class="mm-link">اطلب حوالة</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-service-card mm-tilt mm-shadow-wave">
+            <div class="mm-icon"><i class="bi bi-controller"></i></div>
+            <h5>شحن الألعاب والتطبيقات</h5>
+            <p>شحن فوري مع تأكيد الرصيد.</p>
+            <a href="#games" class="mm-link">تفاصيل الشحن</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-service-card mm-tilt mm-shadow-wave">
+            <div class="mm-icon"><i class="bi bi-stars"></i></div>
+            <h5>اشتراكات الأنظمة</h5>
+            <p>خطط مرنة ودعم مستمر.</p>
+            <a href="#subscriptions" class="mm-link">شاهِد الخطط</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-service-card mm-tilt mm-shadow-wave">
+            <div class="mm-icon"><i class="bi bi-window-stack"></i></div>
+            <h5>كافة خدمات المواقع</h5>
+            <p>تصميم، نطاقات، استضافة ودعم.</p>
+            <a href="#web" class="mm-link">خدمات المواقع</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscriptions -->
+  <section id="subscriptions" class="mm-section mm-alt">
+    <div class="container">
+      <div class="mm-section-head">
+        <h2>اشتراكات الأنظمة</h2>
+        <p>ابدأ فورًا باشتراك يناسب عملك.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="mm-plan mm-tilt">
+            <h5><i class="bi bi-palette"></i> Canva Pro</h5>
+            <ul>
+              <li>وصول كامل للمحتوى</li>
+              <li>مشاركة فرق</li>
+              <li>مدة شهرية/سنوية</li>
+            </ul>
+            <a href="#contact" class="btn btn-neon w-100">طلب الاشتراك</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="mm-plan mm-tilt">
+            <h5><i class="bi bi-chat-left-text"></i> ChatGPT</h5>
+            <ul>
+              <li>ميزات متقدمة</li>
+              <li>مساعدة آمنة</li>
+              <li>تجديد تلقائي</li>
+            </ul>
+            <a href="#contact" class="btn btn-neon w-100">طلب الاشتراك</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="mm-plan mm-tilt">
+            <h5><i class="bi bi-bezier"></i> Adobe Suite</h5>
+            <ul>
+              <li>PS, AI, AE</li>
+              <li>ترخيص معتمد</li>
+              <li>دعم سريع</li>
+            </ul>
+            <a href="#contact" class="btn btn-neon w-100">طلب الاشتراك</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games -->
+  <section id="games" class="mm-section">
+    <div class="container">
+      <div class="mm-section-head">
+        <h2>شحن الألعاب والتطبيقات</h2>
+        <p>شحن آمن وسريع لعملات الألعاب والتطبيقات الشائعة.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-game-card mm-tilt">
+            <div class="mm-game-thumb mm-thumb-pubg"></div>
+            <h6>PUBG Mobile</h6>
+            <p>شدات بأسعار منافسة.</p>
+            <a href="#contact" class="mm-link">اطلب الشحن</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-game-card mm-tilt">
+            <div class="mm-game-thumb mm-thumb-ff"></div>
+            <h6>Free Fire</h6>
+            <p>جواهر مع تأكيد فوري.</p>
+            <a href="#contact" class="mm-link">اطلب الشحن</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-game-card mm-tilt">
+            <div class="mm-game-thumb mm-thumb-ps"></div>
+            <h6>PlayStation</h6>
+            <p>بطاقات ومتجر رقمي.</p>
+            <a href="#contact" class="mm-link">اطلب الشحن</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-game-card mm-tilt">
+            <div class="mm-game-thumb mm-thumb-gp"></div>
+            <h6>Google Play</h6>
+            <p>شحن تطبيقات وبطاقات.</p>
+            <a href="#contact" class="mm-link">اطلب الشحن</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Web services -->
+  <section id="web" class="mm-section mm-alt">
+    <div class="container">
+      <div class="mm-section-head">
+        <h2>خدمات المواقع والنطاقات</h2>
+        <p>من الفكرة إلى الإطلاق: تصميم، تطوير، استضافة، ودعم مستمر.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="mm-web-card mm-tilt">
+            <i class="bi bi-brush"></i>
+            <h6>إنشاء مواقع</h6>
+            <p>واجهات حديثة متجاوبة وتجربة راقية.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="mm-web-card mm-tilt">
+            <i class="bi bi-globe2"></i>
+            <h6>نطاقات ودومينات</h6>
+            <p>حجز وربط النطاقات باحترافية.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="mm-web-card mm-tilt">
+            <i class="bi bi-hdd-network"></i>
+            <h6>استضافة ودعم</h6>
+            <p>بنية آمنة ومراقبة الأداء.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mm-cta-box mt-4 mm-shadow-wave">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <h5>نصمّم حضورك الرقمي كما تستحق</h5>
+            <p>استشارة مجانية لاختيار الحزمة الأنسب لنشاطك التجاري.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="#contact" class="btn btn-neon btn-lg">احجز استشارة</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="mm-section">
+    <div class="container">
+      <div class="mm-section-head">
+        <h2>لماذا Money Maker؟</h2>
+        <p>قيمة حقيقية وخدمة راقية دون تعقيد.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-feature mm-tilt">
+            <i class="bi bi-speedometer2"></i>
+            <h6>سرعة تنفيذ</h6>
+            <p>إنهاء الطلبات في أقصر وقت.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-feature mm-tilt">
+            <i class="bi bi-shield-lock"></i>
+            <h6>أمان عالي</h6>
+            <p>توثيق كامل وحماية البيانات.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-feature mm-tilt">
+            <i class="bi bi-cash"></i>
+            <h6>أسعار تنافسية</h6>
+            <p>أفضل قيمة مقابل السعر.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="mm-feature mm-tilt">
+            <i class="bi bi-headset"></i>
+            <h6>دعم محترف</h6>
+            <p>مرافقة من السؤال حتى الإكمال.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers (animated counters) -->
+  <section id="numbers" class="mm-section mm-alt">
+    <div class="container">
+      <div class="mm-section-head">
+        <h2>أرقام تتحدث</h2>
+        <p>إحصائيات حية تعكس خبرتنا.</p>
+      </div>
+      <div class="row g-4 text-center">
+        <div class="col-6 col-lg-3">
+          <div class="mm-counter" data-target="2500">0</div>
+          <div class="mm-counter-label">عملية حوالة</div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="mm-counter" data-target="1800">0</div>
+          <div class="mm-counter-label">شحنة ألعاب</div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="mm-counter" data-target="1200">0</div>
+          <div class="mm-counter-label">اشتراك مُفعل</div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="mm-counter" data-target="95" data-suffix="%">0</div>
+          <div class="mm-counter-label">رضا العملاء</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA deep -->
+  <section id="cta" class="mm-section">
+    <div class="container">
+      <div class="mm-cta-deep mm-shadow-wave">
+        <h3>ابدأ رحلتك الرقمية والمالية الآن</h3>
+        <p>خدمات بسيطة، موثوقة، وسريعة التنفيذ.</p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+          <a href="#contact" class="btn btn-neon btn-lg mm-shine">تواصل فوري</a>
+          <a href="#services" class="btn btn-outline-neon btn-lg">استعراض الخدمات</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="mm-section mm-alt">
+    <div class="container">
+      <div class="mm-section-head">
+        <h2>تواصل معنا</h2>
+        <p>املأ النموذج لتوجيهك مباشرةً إلى الواتساب مع تفاصيل طلبك.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="mm-contact-card mm-tilt">
+            <h5>نموذج الطلب</h5>
+            <form id="mmContactForm" class="mm-form">
+              <div class="mb-3">
+                <label class="form-label">الاسم الكامل</label>
+                <input type="text" class="form-control" id="mmName" placeholder="اكتب اسمك" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">الموضوع</label>
+                <input type="text" class="form-control" id="mmSubject" placeholder="مثال: طلب حوالة / شحن لعبة" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">نوع الطلب</label>
+                <select class="form-select" id="mmType" required>
+                  <option value="" selected disabled>اختر النوع</option>
+                  <option value="استفسار">استفسار</option>
+                  <option value="خدمة">خدمة</option>
+                </select>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-neon">
+                  إرسال وتوجيه إلى واتساب
+                </button>
+                <button type="reset" class="btn btn-outline-neon">تفريغ</button>
+              </div>
+              <div class="form-text mt-2">
+                سيتم فتح واتساب مع رسالة مُهيكلة تتضمن بياناتك وطلبك.
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="mm-contact-info mm-tilt">
+            <h5>معلومات التواصل</h5>
+            <ul class="mm-contact-list">
+              <li><i class="bi bi-whatsapp"></i> واتساب: +963 948 387 337</li>
+              <!-- <li><i class="bi bi-envelope"></i> بريد: support@moneymaker.example</li> -->
+              <li><i class="bi bi-globe"></i> الموقع: www.money3maker.com</li>
+            </ul>
+            <div class="mm-map-placeholder">
+              <i class="bi bi-geo"></i>
+              <span>موقع الشركة-دمشق</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-final-cta mt-4">
+        <a class="btn btn-neon btn-lg w-100" href="https://www.money3maker.com" target="_blank" rel="noopener">
+          إضغط للانتقال لموقعنا و قم بطلب أي خدمة تريدها
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mm-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <div class="mm-footer-brand">
+            <i class="bi bi-cash-stack"></i>
+            <span>Money Maker</span>
+          </div>
+          <p class="mm-footer-note">
+            حلول مالية ورقمية متكاملة، نضع الثقة والسرعة والاحترافية في صميم كل خدمة.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="mm-socials d-flex gap-2 justify-content-md-end">
+            <!-- <a href="#" class="mm-social"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="mm-social"><i class="bi bi-telegram"></i> -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" ></script> <script src="main.js"></script> </body> </html>
+
+           
